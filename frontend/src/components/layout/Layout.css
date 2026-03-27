@@ -1,0 +1,51 @@
+/* ── Layout wrapper ──────────────────────────────────────────── */
+.layout-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--color-bg-primary);
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-left: 250px;
+  transition: margin-left var(--transition-smooth);
+}
+
+.page-content {
+  flex: 1;
+  padding: var(--spacing-xl);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ── Tablet (768px–1024px) ───────────────────────────────────── */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .main-content {
+    margin-left: 220px;
+  }
+
+  .page-content {
+    padding: var(--spacing-lg);
+  }
+}
+
+/* ── Mobile (≤768px) ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+  }
+
+  .page-content {
+    padding: var(--spacing-md);
+  }
+}
+
+/* ── Small mobile (≤480px) ───────────────────────────────────── */
+@media (max-width: 480px) {
+  .page-content {
+    padding: var(--spacing-sm) var(--spacing-xs);
+  }
+}
