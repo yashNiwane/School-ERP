@@ -4,17 +4,22 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-// PostgreSQL connection using explicitly provided environment variables to bypass parsing bugs
-export const pool = new Pool({
-  host: process.env.DB_HOST,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASS,
-  database: process.env.DB_NAME,
-  port: process.env.DB_PORT,
-  ssl: {
-    rejectUnauthorized: false,
-  },
-});
+// Prefer DATABASE_URL (Render/Supabase standard), fallback to split DB_* vars.
+const hasDatabaseUrl = Boolean(process.env.DATABASE_URL);
+
+export const pool = hasDatabaseUrl
+  ? new Pool({
+      connectionString: process.env.DATABASE_URL,
+      ssl: { rejectUnauthorized: false },
+    })
+  : new Pool({
+      host: process.env.DB_HOST,
+      user: process.env.DB_USER,
+      password: process.env.DB_PASS,
+      database: process.env.DB_NAME,
+      port: Number(process.env.DB_PORT || 5432),
+      ssl: { rejectUnauthorized: false },
+    });
 
 // Test the connection
 pool.connect((err, client, release) => {
