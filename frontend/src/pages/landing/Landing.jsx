@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import {
   GraduationCap, Menu, X, ChevronDown, ArrowRight,
   FlaskConical, BookOpen, Trophy, Users, Star, MapPin,
@@ -184,6 +184,9 @@ const Hero = ({ onLogin }) => {
           </button>
           <button className="hero-cta-secondary" onClick={() => document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' })}>
             Explore School <ChevronDown size={18} />
+          </button>
+          <button className="hero-cta-login" onClick={onLogin}>
+            Staff & Parent Portal <ArrowRight size={18} />
           </button>
         </div>
         <div className="hero-stats">
@@ -460,8 +463,18 @@ export const Landing = () => {
             </div>
             <div className="footer-links-col">
               <h4>Quick Links</h4>
-              {[['About', '#about'], ['Academics', '#academics'], ['Facilities', '#facilities'], ['Gallery', '#gallery']].map(([l, h]) => (
-                <a key={l} href={h}>{l}</a>
+              {[
+                ['About', '#about'],
+                ['Academics', '#academics'],
+                ['Facilities', '#facilities'],
+                ['Gallery', '#gallery'],
+                ['Portal Login', '/login']
+              ].map(([l, h]) => (
+                h.startsWith('#') ? (
+                  <button key={l} onClick={() => document.querySelector(h)?.scrollIntoView({ behavior: 'smooth' })} style={{ background: 'none', border: 'none', padding: 0, color: 'inherit', textAlign: 'left', cursor: 'pointer', display: 'block', marginBottom: '8px', fontSize: '0.875rem', fontFamily: 'inherit' }}>{l}</button>
+                ) : (
+                  <Link key={l} to={h}>{l}</Link>
+                )
               ))}
             </div>
             <div className="footer-links-col">

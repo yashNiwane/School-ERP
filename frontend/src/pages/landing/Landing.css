@@ -277,6 +277,23 @@
   backdrop-filter: blur(8px);
 }
 .hero-cta-secondary:hover { background: rgba(255,255,255,0.18); }
+.hero-cta-login {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #1e3a8a;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 14px 28px;
+  border-radius: 99px;
+  border: 1px solid rgba(255,255,255,0.25);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.25s;
+  box-shadow: 0 4px 24px rgba(30,58,138,0.3);
+}
+.hero-cta-login:hover { transform: translateY(-2px); background: #1e40af; box-shadow: 0 8px 32px rgba(30,58,138,0.4); }
 .hero-stats {
   display: flex;
   gap: 40px;
