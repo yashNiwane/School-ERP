@@ -5,11 +5,24 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 // Prefer DATABASE_URL (Render/Supabase standard), fallback to split DB_* vars.
-const hasDatabaseUrl = Boolean(process.env.DATABASE_URL);
+const databaseUrl = process.env.DATABASE_URL?.trim();
+const hasDatabaseUrl = Boolean(databaseUrl);
+const hasSplitConfig = Boolean(
+  process.env.DB_HOST &&
+  process.env.DB_USER &&
+  process.env.DB_PASS &&
+  process.env.DB_NAME
+);
+
+if (!hasDatabaseUrl && !hasSplitConfig) {
+  throw new Error(
+    'Database config missing: set DATABASE_URL (recommended) or DB_HOST/DB_USER/DB_PASS/DB_NAME.'
+  );
+}
 
 export const pool = hasDatabaseUrl
   ? new Pool({
-      connectionString: process.env.DATABASE_URL,
+      connectionString: databaseUrl,
       ssl: { rejectUnauthorized: false },
     })
   : new Pool({
